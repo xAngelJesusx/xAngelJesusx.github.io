@@ -1,0 +1,469 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<title>Hospital Pedriatico Moctezuma</title>
+
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+
+<style>
+body {
+    margin: 0;
+    font-family: 'Segoe UI', Roboto, Helvetica, Arial, sans-serif;
+    background: linear-gradient(135deg, #f0f7ff 0%, #ffffff 100%);
+    color: #2d3436;
+    overflow-x: hidden;
+}
+
+html {
+    scroll-behavior: smooth;
+}
+
+/* Barra superior vibrante */
+.top-bar {
+    background: linear-gradient(90deg, #004a7c 0%, #005f9e 100%);
+    color: white;
+    padding: 12px 40px;
+    display: flex;
+    justify-content: space-between;
+    font-size: 14px;
+    box-shadow: 0 2px 10px rgba(0,0,0,0.1);
+}
+
+.top-bar a {
+    color: #e0f2fe;
+    margin-left: 15px;
+    text-decoration: none;
+    transition: 0.3s;
+    font-weight: 500;
+}
+
+.top-bar a:hover {
+    color: #38bdf8;
+}
+
+/* Menú Moderno */
+.menu {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 15px 40px;
+    background: rgba(255, 255, 255, 0.95);
+    backdrop-filter: blur(10px);
+    box-shadow: 0 4px 20px rgba(0,0,0,0.08);
+    position: sticky;
+    top: 0;
+    z-index: 1000;
+}
+
+.logo {
+    font-size: 28px;
+    font-weight: 800;
+    color: #004a7c;
+    letter-spacing: -1px;
+    display: flex;
+    align-items: center;
+    gap: 10px;
+}
+
+.logo i {
+    color: #00a8cc;
+}
+
+.logo span {
+    color: #00a8cc;
+}
+
+.nav a {
+    margin: 0 15px;
+    text-decoration: none;
+    color: #4a5568;
+    font-weight: 600;
+    transition: 0.3s;
+    position: relative;
+}
+
+.nav a::after {
+    content: '';
+    position: absolute;
+    width: 0;
+    height: 2px;
+    bottom: -5px;
+    left: 0;
+    background-color: #00a8cc;
+    transition: 0.3s;
+}
+
+.nav a:hover::after {
+    width: 100%;
+}
+
+.btn {
+    background: linear-gradient(135deg, #00a8cc 0%, #00d2ff 100%);
+    color: white;
+    padding: 12px 28px;
+    border-radius: 50px;
+    cursor: pointer;
+    border: none;
+    font-weight: 700;
+    transition: 0.4s;
+    box-shadow: 0 4px 15px rgba(0, 168, 204, 0.4);
+}
+
+.btn:hover {
+    transform: translateY(-3px) scale(1.02);
+    box-shadow: 0 8px 20px rgba(0, 168, 204, 0.5);
+}
+
+/* Banner */
+.banner {
+    height: 600px;
+    background: linear-gradient(rgba(0, 43, 73, 0.7), rgba(0, 74, 124, 0.4)), 
+                url('https://images.unsplash.com/photo-1519494026892-80bbd2d6fd0d?auto=format&fit=crop&q=80&w=2000') center/cover no-repeat;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    text-align: center;
+}
+
+.content h1 {
+    font-size: 55px;
+    color: white;
+    margin-bottom: 15px;
+    text-shadow: 0 4px 12px rgba(0,0,0,0.5);
+}
+
+/* --- CORRECCIÓN DE ALINEACIÓN --- */
+.card-container {
+    display: flex;
+    justify-content: center;
+    align-items: stretch;
+    gap: 30px;
+    flex-wrap: wrap;
+    max-width: 1200px;
+    margin: 0 auto;
+    padding: 20px;
+}
+
+.card {
+    width: 260px;
+    padding: 35px 20px;
+    border-radius: 25px;
+    background: white;
+    box-shadow: 0 10px 30px rgba(0,0,0,0.05);
+    text-align: center;
+    transition: all 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+    cursor: pointer;
+    border: 1px solid #f0f0f0;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+}
+
+.card:hover {
+    background: linear-gradient(135deg, #004a7c 0%, #00a8cc 100%);
+    color: white !important;
+}
+
+.card i {
+    font-size: 40px;
+    margin-bottom: 15px;
+    color: #00a8cc;
+}
+
+.card:hover i {
+    color: white;
+}
+
+/* --- DOCTORES --- */
+    #doctores {
+        display: flex;
+        justify-content: center;
+        align-items: center;
+        gap: 30px;
+        flex-wrap: wrap;
+    }
+    .doctor {
+        text-align-last: center;
+        width: 200px; 
+    }
+
+.doctor-img {
+width: 180px;
+height: 220px;
+border-radius: 50%;
+margin-bottom: 15px;
+object-fit: cover;
+border: 5px solid #e0f2fe;
+transition: 0.4s;
+background-color: #eee;
+}
+
+.card:hover .doctor-img {
+    border-color: rgba(255,255,255,0.5);
+    transform: scale(1.05);
+}
+
+/* Secciones */
+section {
+    padding: 80px 20px;
+    text-align: center;
+}
+
+section h2 {
+    font-size: 38px;
+    color: #004a7c;
+    margin-bottom: 40px;
+}
+
+.gray {
+    background: #f4f9ff;
+}
+
+/* Dropdown */
+.dropdown {
+    display: none;
+    margin-top: 20px;
+    background: rgba(255, 255, 255, 0.2);
+    padding: 15px;
+    border-radius: 15px;
+    font-size: 14px;
+    border: 1px solid rgba(255, 255, 255, 0.3);
+}
+
+/* Footer */
+footer {
+    background: #001a2e;
+    color: #e0f2fe;
+    padding: 60px 20px;
+    text-align: center;
+}
+
+input {
+    padding: 15px 25px;
+    border-radius: 15px;
+    border: 2px solid #e2e8f0;
+    margin: 10px;
+    width: 280px;
+}
+</style>
+</head>
+
+<body>
+
+<div class="top-bar">
+    <div>
+        <i class="fas fa-phone"></i> <a href="tel:+525512345678">+52 55 55 71 17 37</a>
+    </div>
+    <div>
+        <i class="fab fa-facebook-f" style="margin-left:15px"></i>
+        <i class="fab fa-instagram" style="margin-left:15px"></i>
+        <a href="mailto:contacto@hospitalvidasana.com">contacto@hospitalpediatricomoctezuma.com</a>
+    </div>
+</div>
+
+<div class="menu">
+    <div class="logo"><i class="fas fa-heartbeat"></i> Hospital <span>Pediatrico Moctezuma</span></div>
+    <div class="nav">
+        <a href="#inicio">Inicio</a>
+        <a href="#nosotros">Nosotros</a>
+        <a href="#servicios">Servicios</a>
+        <a href="#directorio">Directorio</a>
+        <a href="#citas" class="btn">Admisión en Línea</a>
+    </div>
+</div>
+
+<div class="banner" id="inicio">
+    <div class="content">
+        <h1>Excelencia Médica</h1>
+        <p style="font-size: 24px; color: white;">Innovación tecnológica para el cuidado de tu familia.</p>
+    </div>
+</div>
+
+<section id="nosotros">
+    <h2>¿Por qué elegirnos?</h2>
+    <div style="display: flex; justify-content: center; gap: 40px; flex-wrap: wrap; max-width: 1000px; margin: 0 auto;">
+        <div style="max-width: 300px;">
+            <i class="fas fa-award" style="font-size: 40px; color: #00a8cc; margin-bottom: 15px;"></i>
+            <h3>Calidad Certificada</h3>
+            <p>Acreditaciones internacionales que respaldan cada procedimiento.</p>
+        </div>
+        <div style="max-width: 300px;">
+            <i class="fas fa-user-check" style="font-size: 40px; color: #00a8cc; margin-bottom: 15px;"></i>
+            <h3>Atención Personalizada</h3>
+            <p>Tratamientos diseñados específicamente para tus necesidades.</p>
+        </div>
+    </div>
+</section>
+
+<section id="servicios" class="gray">
+    <h2>Nuestros Servicios</h2>
+    <div class="card-container">
+        <div class="card">
+            <i class="fas fa-user-md"></i>
+            <h3>Consulta Integral</h3>
+            <p>Evaluación médica completa y seguimiento de salud.</p>
+        </div>
+        <div class="card" style="border-top: 5px solid #e74c3c;">
+            <i class="fas fa-ambulance" style="color: #e74c3c;"></i>
+            <h3>Urgencias 24/7</h3>
+            <p>Respuesta inmediata para emergencias críticas.</p>
+        </div>
+        <div class="card">
+            <i class="fas fa-microscope"></i>
+            <h3>Diagnóstico</h3>
+            <p>Laboratorio clínico y rayos X de alta resolución.</p>
+        </div>
+    </div>
+</section>
+
+<section id="directorio">
+    <h2>Nuestro Equipo Médico</h2>
+    <div class="card-container">
+        <div class="card">
+            <img src="https://images.unsplash.com/photo-1612349317150-e413f6a5b16d?w=400" alt="Dr. Juan" class="doctor-img">
+            <h3>Dr. Juan Pérez</h3>
+            <p>Médico Internista con amplia experiencia en diagnostico y manejo integral de enfermedades cronicas</p>
+        </div>
+        <div class="card">
+            <img src="https://images.unsplash.com/photo-1594824476967-48c8b964273f?w=400" alt="Dra. Ana" class="doctor-img">
+            <h3>Dra. Ana López,</h3>
+            <p>Pediatra especializada en el cuidado integral de niños y adolecentes, enfocada en el bienetar familiar</p>
+        </div>
+        <div class="card">
+            <img src="https://images.unsplash.com/photo-1537368910025-700350fe46c7?w=400" alt="Dr. Carlos" class="doctor-img">
+            <h3>Dr. Carlos Ruiz</h3>
+            <p>Cardiólogo Clínico,  con mas de 10 años de experiencia en prevencion y tratamienos de enfermedades del corazón</p>
+        </div>
+        <div class="card">
+            <img src="data:image/jpeg;base64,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" alt="Dr. Carlos" class="doctor-img">
+            <h3>Dr. Osmar Nuñez</h3>
+            <p>Oncologo con trayectoria en tratamientos personalizados y atencion humana al paciente</p>
+        </div>
+        <div class="card">
+            <img src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcQ_KxxsXlERKh8bmNm-vHSHUWPdCHnagFl5tA&s" alt="Dra. Ana" class="doctor-img">
+            <h3>Dra. Angelica Jazmin</h3>
+            <p>Maxilofacial enfocada en rehabilitacion funcional y estetica bucal</p>
+        </div>
+     <div class="card">
+            <img src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcSqwwR3nrkQkB7HhKFpsF-7H8M6l7iVCb1P4A&s" alt="Dr. Carlos" class="doctor-img">
+            <h3>Dra. Olivia Santillan</h3>
+            <p>Ginecologa especializada en salud integral de la mujer y atencion prenatal</p>
+        </div>
+     
+    </div>
+</section>
+
+<section class="gray">
+    <h2>Especialidades</h2>
+    <div class="card-container">
+        <div class="card" onclick="toggle('cardio')">
+            <i class="fas fa-heartbeat"></i>
+            <h3>Cardiología</h3>
+            <div id="cardio" class="dropdown">
+                Prevención y diagnóstico de enfermedades del corazón.
+            </div>
+        </div>
+        <div class="card" onclick="toggle('neuro')">
+            <i class="fas fa-brain"></i>
+            <h3>Neurología</h3>
+            <div id="neuro" class="dropdown">
+                Atención experta para el sistema nervioso.
+            </div>
+        </div>
+        <div class="card" onclick="toggle('pedia')">
+            <i class="fas fa-baby"></i>
+            <h3>Pediatría</h3>
+            <div id="pedia" class="dropdown">
+                Cuidado integral para los más pequeños.
+        </div>
+    </div>
+    </div>
+</section>
+
+<section id="citas">
+    <div style="background: #f4f9ff; padding: 50px; border-radius: 40px; max-width: 800px; margin: 0 auto; box-shadow: 0 20px 50px rgba(0,0,0,0.05);">
+        <h2>Agendar una Cita</h2>
+
+        <input type="text" id="nombre" placeholder="Nombre completo">
+        <input type="email" id="correo" placeholder="Correo electrónico">
+        <input type="tel" id="telefono" placeholder="Teléfono">
+        <input type="date" id="fecha">
+
+        <br>
+
+        <select id="especialidad" style="padding:15px; border-radius:15px; border:2px solid #e2e8f0; margin:10px; width:280px;">
+            <option value="">Selecciona especialidad</option>
+            <option>Cardiología</option>
+            <option>Neurología</option>
+            <option>Pediatría</option>
+            <option>Urgencias</option>
+            <option>Maxilofacial</option>
+            <option>Oncologia</option>
+             <option>Ginecologia</option>
+        </select>
+
+        <br>
+
+        <input type="text" id="motivo" placeholder="Motivo de la consulta">
+
+        <br><br>
+
+        <button onclick="agendarCita()" class="btn" style="width: 280px;">Confirmar Solicitud</button>
+    <p id='Mensaje'></p>
+        </div>
+    </section>
+
+<footer>
+    <p><strong>Hospital Pediatrico Moctezuma</strong></p>
+    <p>© 2026 Todos los derechos reservados.</p>
+    <p><i class="fas fa-map-marker-alt" style="color:#00a8cc"></i> C. Ote. 158 189, Moctezuma 2da Secc, Venustiano Carranza, 15530 Ciudad de México, CDMX</p>
+   <iframe src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d3762.5256144923046!2d-99.10036942405794!3d19.43289234067011!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x85d1fc01003ac8ed%3A0x4ba1efdcd0fcaa05!2sHospital%20Pedi%C3%A1trico%20Moctezuma!5e0!3m2!1ses-419!2smx!4v1776708246416!5m2!1ses-419!2smx" width="600" height="450" style="border:0;" allowfullscreen="" loading="lazy" referrerpolicy="no-referrer-when-downgrade"></iframe>
+
+<script>
+function agendarCita() {
+    let datos = {
+        nombre: document.getElementById("nombre").value,
+        correo: document.getElementById("correo").value,
+        telefono: document.getElementById("telefono").value,
+        fecha: document.getElementById("fecha").value,
+        especialidad: document.getElementById("especialidad").value,
+        motivo: document.getElementById("motivo").value
+    };
+
+    let msj = document.getElementById("mensaje");
+
+    // VALIDACIÓN
+    if(Object.values(datos).includes("")){
+        msj.style.color = "#e74c3c";
+        msj.innerHTML = "Completa todos los campos.";
+        return;
+    }
+
+    // ENVÍO A GOOGLE SHEETS
+    fetch("https://script.google.com/macros/s/AKfycbwERfQrev8REMl5BXn1dGCqn1LAZi0qcvL1K_6B6eNmD2VhqRBboDXaWrSQ5mHgXpAbiw/exec", {
+    method: "POST",
+    body: JSON.stringify(datos)
+})
+    .then(res => {
+        msj.style.color = "#27ae60";
+        msj.innerHTML = "Cita registrada correctamente ";
+    })
+    .catch(err => {
+        msj.style.color = "#e74c3c";
+        msj.innerHTML = "Error al enviar.";
+    });
+}
+
+function toggle(id){
+    let el = document.getElementById(id);
+    let cards = document.querySelectorAll('.dropdown');
+    cards.forEach(card => { if(card.id !== id) card.style.display = "none"; });
+    el.style.display = (el.style.display === "block") ? "none" : "block";
+
+}
+
+</script>
+
+</body>
+</html>
